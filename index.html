@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=2" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -28,7 +28,7 @@
       </nav>
       <div class="header-actions">
         <button class="icon-button theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle color theme"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
-        <a class="button button-quote" href="#contact">Get a quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="button button-quote" href="mailto:anveshanprojects@gmail.com?subject=Quote%20request">Get a quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
       </div>
     </header>
@@ -44,7 +44,7 @@
             <p class="hero-description">Anveshan brings technology, creativity, and innovation together to transform ideas into meaningful digital solutions.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#projects">Explore our projects <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              <a class="button button-glass" href="#contact">Let’s work together <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="button button-glass" href="mailto:anveshanprojects@gmail.com?subject=Project%20enquiry">Let’s work together <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             <div class="hero-note"><span class="note-dot"></span> Creative thinking. Thoughtful technology. One team.</div>
           </div>
@@ -183,14 +183,17 @@
       <section class="careers-section section-pad dark-section" id="careers">
         <div class="page-width careers-layout">
           <div class="careers-copy reveal"><p class="section-label section-label-light">08 / GROW WITH US</p><h2>Good things happen <span class="gradient-text">together.</span></h2><p>Interested in an internship, a creative collaboration, or a future opportunity? Tell us a little about yourself and what you’d like to work on.</p><div class="career-perks"><span><i class="fa-solid fa-briefcase"></i> Explore opportunities</span><span><i class="fa-solid fa-graduation-cap"></i> Ask about internships</span><span><i class="fa-solid fa-people-group"></i> Propose a collaboration</span></div></div>
-          <form class="form-card reveal" id="career-form">
-            <h3>Start a conversation</h3><p>Share your details and we’ll open an email draft for you.</p>
+          <form class="form-card reveal" id="career-form" action="https://formsubmit.co/ajax/anveshanprojects@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="ANVESHAN careers and collaboration enquiry" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+            <h3>Start a conversation</h3><p>Submit your details to ANVESHAN by email.</p>
             <label for="career-name">Full name <span>*</span></label><input id="career-name" name="name" autocomplete="name" required maxlength="100" />
-            <label for="career-email">Email address <span>*</span></label><input id="career-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+            <label for="career-email">Email address <span>*</span></label><input id="career-email" name="_replyto" type="email" autocomplete="email" required maxlength="254" />
             <div class="form-row"><div><label for="career-position">Interested in <span>*</span></label><select id="career-position" name="position" required><option value="">Select an option</option><option>Internship</option><option>Career opportunity</option><option>Creative collaboration</option><option>Other</option></select></div><div><label for="career-skills">Skills</label><input id="career-skills" name="skills" placeholder="e.g. design, development" maxlength="200" /></div></div>
             <label for="career-message">A little about you <span>*</span></label><textarea id="career-message" name="message" rows="3" required maxlength="1500"></textarea>
-            <button class="button button-primary form-submit" type="submit">Prepare email <i class="fa-solid fa-arrow-right"></i></button>
-            <p class="form-status" id="career-status" role="status" aria-live="polite"></p>
+            <button class="button button-primary form-submit" type="submit">Submit application <i class="fa-solid fa-arrow-right"></i></button>
+            <p class="form-status" id="career-status" role="status" aria-live="polite">Your submission is sent through FormSubmit to ANVESHAN. Avoid including sensitive information.</p>
           </form>
         </div>
       </section>
@@ -202,14 +205,17 @@
             <a class="contact-method" href="https://www.instagram.com/anveshan_/" target="_blank" rel="noopener noreferrer"><span><i class="fa-brands fa-instagram"></i></span><div><small>FOLLOW ALONG</small><strong>@anveshan_</strong></div><i class="fa-solid fa-arrow-up-right-from-square method-arrow"></i></a>
             <button class="contact-method whatsapp-link" type="button" data-whatsapp-number="" aria-label="WhatsApp number not configured"><span><i class="fa-brands fa-whatsapp"></i></span><div><small>WHATSAPP</small><strong>Business number not configured</strong></div><i class="fa-solid fa-arrow-up-right-from-square method-arrow"></i></button>
           </div>
-          <form class="contact-form reveal" id="contact-form">
+          <form class="contact-form reveal" id="contact-form" action="https://formsubmit.co/ajax/anveshanprojects@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="ANVESHAN project enquiry" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
             <div class="form-title"><div><h3>Tell us about your project</h3><p>Fields marked * are required.</p></div><span class="form-title-icon"><i class="fa-regular fa-paper-plane"></i></span></div>
-            <div class="form-row"><div><label for="contact-name">Full name <span>*</span></label><input id="contact-name" name="name" autocomplete="name" required maxlength="100" placeholder="Your name" /></div><div><label for="contact-email">Email address <span>*</span></label><input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com" /></div></div>
+            <div class="form-row"><div><label for="contact-name">Full name <span>*</span></label><input id="contact-name" name="name" autocomplete="name" required maxlength="100" placeholder="Your name" /></div><div><label for="contact-email">Email address <span>*</span></label><input id="contact-email" name="_replyto" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com" /></div></div>
             <div class="form-row"><div><label for="contact-phone">Phone number</label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Optional" /></div><div><label for="contact-service">Service <span>*</span></label><select id="contact-service" name="service" required><option value="">Choose a service</option><option>Website Development</option><option>UI/UX Design</option><option>Graphic Design</option><option>Digital Solutions</option><option>Creative Solutions</option><option>E-commerce Solutions</option><option>Something else</option></select></div></div>
             <label for="contact-budget">Project budget <span class="optional">(optional)</span></label><select id="contact-budget" name="budget"><option value="">Select a range</option><option>Still exploring</option><option>Entry-level</option><option>Mid-range</option><option>Larger project</option><option>Prefer to discuss</option></select>
             <label for="contact-message">Tell us a little about the project <span>*</span></label><textarea id="contact-message" name="message" rows="4" required maxlength="3000" placeholder="What are you looking to create?"></textarea>
-            <button class="button button-primary form-submit" type="submit">Prepare email <i class="fa-solid fa-arrow-right"></i></button>
-            <p class="form-status" id="contact-status" role="status" aria-live="polite">This form opens an email draft on your device. It does not send or store your message.</p>
+            <button class="button button-primary form-submit" type="submit">Send enquiry <i class="fa-solid fa-arrow-right"></i></button>
+            <p class="form-status" id="contact-status" role="status" aria-live="polite">Your submission is sent through FormSubmit to ANVESHAN. Avoid including sensitive information.</p>
           </form>
         </div>
       </section>
@@ -235,6 +241,6 @@
       <div class="dialog-status"><i class="fa-solid fa-circle-info"></i><span></span></div>
       <button class="button button-primary dialog-contact" type="button">Ask us about this idea <i class="fa-solid fa-arrow-right"></i></button>
     </dialog>
-    <script src="script.js" defer></script>
+    <script src="script.js?v=2" defer></script>
   </body>
 </html>

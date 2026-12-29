@@ -143,24 +143,65 @@ if (whatsappButton && /^\d{8,15}$/.test(whatsappNumber)) {
   whatsappButton.title = "Set a verified business number in script.js to enable WhatsApp.";
 }
 
-function prepareEmail(form, statusElement, subject) {
+function submitForm(form, statusElement) {
   if (!form || !statusElement) return;
-  form.addEventListener("submit", (event) => {
+  const submitButton = form.querySelector('button[type="submit"]');
+  if (!submitButton) return;
+  const idleButtonContent = submitButton.innerHTML;
+  let isSubmitting = false;
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
-    const values = new FormData(form);
-    const fields = Array.from(values.entries())
-      .filter(([, value]) => String(value).trim())
-      .map(([key, value]) => `${key.replace(/^\w/, (letter) => letter.toUpperCase())}: ${String(value).trim()}`);
-    const mailto = `mailto:anveshanprojects@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fields.join("\n"))}`;
-    statusElement.textContent = "Preparing an email draft. Review it in your email app and press Send; this website has not sent or stored your message.";
+    if (isSubmitting || !form.reportValidity()) return;
+    isSubmitting = true;
+    submitButton.disabled = true;
+    submitButton.setAttribute("aria-busy", "true");
+    form.setAttribute("aria-busy", "true");
+    submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Sending…';
+    statusElement.textContent = "Sending your message…";
     statusElement.classList.remove("is-error", "is-success");
-    window.location.href = mailto;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 20000);
+
+    try {
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+        signal: controller.signal
+      });
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error(`FormSubmit returned an unreadable response (${response.status}).`);
+      }
+      if (!response.ok || (result.success !== true && result.success !== "true")) {
+        throw new Error(result.message || `FormSubmit could not accept the message (${response.status}).`);
+      }
+      form.reset();
+      statusElement.textContent = "FormSubmit accepted your submission. Check ANVESHAN’s inbox for any required one-time email verification.";
+      statusElement.classList.add("is-success");
+    } catch (error) {
+      const message = error.name === "AbortError"
+        ? "The request timed out. Please try again."
+        : error.message || "Please try again.";
+      statusElement.textContent = `Your message was not submitted. ${message} You can also email anveshanprojects@gmail.com.`;
+      statusElement.classList.add("is-error");
+      console.error("Form submission failed:", error);
+    } finally {
+      window.clearTimeout(timeoutId);
+      isSubmitting = false;
+      submitButton.disabled = false;
+      submitButton.removeAttribute("aria-busy");
+      submitButton.innerHTML = idleButtonContent;
+      form.removeAttribute("aria-busy");
+    }
   });
 }
 
-prepareEmail(document.querySelector("#contact-form"), document.querySelector("#contact-status"), "ANVESHAN project enquiry");
-prepareEmail(document.querySelector("#career-form"), document.querySelector("#career-status"), "ANVESHAN careers and collaboration enquiry");
+submitForm(document.querySelector("#contact-form"), document.querySelector("#contact-status"));
+submitForm(document.querySelector("#career-form"), document.querySelector("#career-status"));
 
 const backToTop = document.querySelector(".back-to-top");
 function updateScrollControls() {

@@ -228,6 +228,7 @@ body.theme-dark .filter-button:hover, body.theme-dark .filter-button.active { bo
 .form-card input::placeholder, .contact-form input::placeholder, .contact-form textarea::placeholder { color: #98a4b2; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
 .form-submit { width: 100%; margin-top: 17px; }
+.form-submit:disabled { cursor: wait; opacity: .75; }
 .form-status { min-height: 15px; margin: 10px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
 .form-status.is-error { color: #c43939; }.form-status.is-success { color: #188348; }
 .optional { color: var(--muted); font-size: 9px; font-weight: 400; }
