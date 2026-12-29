@@ -170,17 +170,15 @@ function submitForm(form, statusElement) {
         headers: { Accept: "application/json" },
         signal: controller.signal
       });
-      let result;
-      try {
-        result = await response.json();
-      } catch {
-        throw new Error(`FormSubmit returned an unreadable response (${response.status}).`);
-      }
-      if (!response.ok || (result.success !== true && result.success !== "true")) {
-        throw new Error(result.message || `FormSubmit could not accept the message (${response.status}).`);
+      const result = await response.json().catch(() => null);
+      if (!response.ok) {
+        const validationErrors = result && Array.isArray(result.errors)
+          ? result.errors.map((item) => item.message).filter((message) => typeof message === "string").join(" ")
+          : "";
+        throw new Error(validationErrors || `Formspree could not accept the message (${response.status}).`);
       }
       form.reset();
-      statusElement.textContent = "FormSubmit accepted your submission. Check ANVESHAN’s inbox for any required one-time email verification.";
+      statusElement.textContent = "Formspree accepted your submission. Check ANVESHAN’s inbox for any confirmation required by the form settings.";
       statusElement.classList.add("is-success");
     } catch (error) {
       const message = error.name === "AbortError"
